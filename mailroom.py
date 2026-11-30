@@ -27,6 +27,10 @@ def count_group(path: str, group: str) -> int:
     return count
 
 
+def count_consent(path: str) -> int:
+    return 0
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "subscribers":
         path = "data/subscribers.csv"
