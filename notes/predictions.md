@@ -40,3 +40,10 @@ Step 2, prediction 2 (filled in before the code was written): Next send after 20
 ## Step 4
 1. checks.py has 9 asserts.
 2. If one test fails, pytest will still run the other tests.
+
+## Step 5
+### Step 5 · New pieces
+1. `str.startswith`
+   - `line.startswith("Subject:")`: predicted True, got True
+   - `line.startswith("Preview:")`: predicted True, got False
+   - `"subject: hello".startswith("Subject:")`: predicted False (case sensitive), got False
