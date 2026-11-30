@@ -73,6 +73,10 @@ def next_send(run_date: str) -> str:
     return str(day)
 
 
+def check_subject(issue_text: str) -> list[str]:
+    return []
+
+
 if __name__ == "__main__":
     run_date = str(date.today())
     since_days = ""
