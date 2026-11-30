@@ -87,7 +87,35 @@ def check_subject(issue_text: str) -> list[str]:
 
 
 def check_issue(issue_text: str) -> list[str]:
-    return []
+    problems = check_subject(issue_text)
+    lines = issue_text.split("\n")
+
+    for line in lines:
+        if line.startswith("Preview:"):
+            preview = line[8:].strip()
+            if len(preview) > 90:
+                problems.append("preview too long")
+
+    if "{{first_name}}" not in issue_text:
+        problems.append("missing first_name greeting")
+
+    links = len(issue_text.split("](http")) - 1
+    if links == 0:
+        problems.append("missing link")
+    if links > 1:
+        problems.append("too many links")
+
+    has_reason_line = False
+    for line in lines:
+        if line.startswith("You're getting this because"):
+            has_reason_line = True
+    if not has_reason_line:
+        problems.append("missing \"You're getting this because\" line")
+
+    if "Unsubscribe: {{unsubscribe_url}}" not in issue_text:
+        problems.append("missing Unsubscribe line")
+
+    return problems
 
 
 if __name__ == "__main__":
