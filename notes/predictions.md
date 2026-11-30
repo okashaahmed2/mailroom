@@ -42,6 +42,13 @@ Step 2, prediction 2 (filled in before the code was written): Next send after 20
 2. If one test fails, pytest will still run the other tests.
 
 ## Step 5
+My six case predictions, made before the real check_subject was written:
+1. "Datacraft Bootcamp opens enrollment Monday": no problems
+2. "Your Datacraft Bootcamp class starts Monday at 9am" (50 characters): no problems
+3. "Your Datacraft Bootcamp class starts Monday at 10am" (51 characters): one problem, too long
+4. an empty subject: one problem, empty
+5. a subject of only spaces: one problem, empty
+6. no Subject line at all: one problem, missing
 ### Step 5 · New pieces
 1. `str.startswith`
    - `line.startswith("Subject:")`: predicted True, got True
