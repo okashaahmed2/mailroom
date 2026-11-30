@@ -28,7 +28,14 @@ def count_group(path: str, group: str) -> int:
 
 
 def count_consent(path: str) -> int:
-    return 0
+    lines = read_lines(path)
+    header = lines[0]
+    count = 0
+    for line in lines:
+        columns = line.split(",")
+        if line != header and columns[5].strip() != "":
+            count += 1
+    return count
 
 
 if __name__ == "__main__":
@@ -37,3 +44,4 @@ if __name__ == "__main__":
         print("Total:", count_subscribers(path))
         for group in ["applicants", "current-students", "alumni"]:
             print(group + ":", count_group(path, group))
+        print("Gave consent:", count_consent(path))
