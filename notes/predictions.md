@@ -47,3 +47,7 @@ Step 2, prediction 2 (filled in before the code was written): Next send after 20
    - `line.startswith("Subject:")`: predicted True, got True
    - `line.startswith("Preview:")`: predicted True, got False
    - `"subject: hello".startswith("Subject:")`: predicted False (case sensitive), got False
+2. String slicing
+   - `line[8:]`: predicted " Datacraft Bootcamp opens enrollment Monday" (space at start), got that
+   - `line[8:].strip()`: predicted "Datacraft Bootcamp opens enrollment Monday", got that
+   - `"Subject:      "[8:].strip() == ""`: predicted True, got True
