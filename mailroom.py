@@ -1,4 +1,5 @@
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -39,11 +40,21 @@ def count_consent(path: str) -> int:
 
 
 def joined_within(joined_on: str, days: int, run_date: str) -> bool:
-    return False
+    run = date.fromisoformat(run_date)
+    start = run - timedelta(days=days)
+    joined = date.fromisoformat(joined_on)
+    return joined >= start and joined <= run
 
 
 def count_joined_since(path: str, days: int, run_date: str) -> int:
-    return 0
+    lines = read_lines(path)
+    header = lines[0]
+    count = 0
+    for line in lines:
+        columns = line.split(",")
+        if line != header and joined_within(columns[4], days, run_date):
+            count += 1
+    return count
 
 
 def next_send(run_date: str) -> str:
