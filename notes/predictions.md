@@ -58,3 +58,10 @@ My six case predictions, made before the real check_subject was written:
    - `line[8:]`: predicted " Datacraft Bootcamp opens enrollment Monday" (space at start), got that
    - `line[8:].strip()`: predicted "Datacraft Bootcamp opens enrollment Monday", got that
    - `"Subject:      "[8:].strip() == ""`: predicted True, got True
+
+## Step 6
+1. issues/issue-01.md: no problems
+2. a preview of 91 characters: one problem, preview too long
+3. no {{first_name}} in the body: one problem, missing first_name greeting
+4. two links, one of them starting http://: one problem, too many links
+5. no footer and no greeting: three problems: missing greeting, missing "You're getting this because" line, missing Unsubscribe line
