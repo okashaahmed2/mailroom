@@ -141,3 +141,13 @@ if __name__ == "__main__":
 
     if sys.argv[1] == "next-send":
         print("Next send after", run_date + ":", next_send(run_date))
+
+    if sys.argv[1] == "check":
+        issue_text = Path(sys.argv[2]).read_text(encoding="utf-8")
+        problems = check_issue(issue_text)
+        if problems == []:
+            print("OK")
+            sys.exit(0)
+        for problem in problems:
+            print(problem)
+        sys.exit(1)
