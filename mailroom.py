@@ -38,6 +38,18 @@ def count_consent(path: str) -> int:
     return count
 
 
+def joined_within(joined_on: str, days: int, run_date: str) -> bool:
+    return False
+
+
+def count_joined_since(path: str, days: int, run_date: str) -> int:
+    return 0
+
+
+def next_send(run_date: str) -> str:
+    return ""
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "subscribers":
         path = "data/subscribers.csv"
