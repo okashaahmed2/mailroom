@@ -58,13 +58,41 @@ def count_joined_since(path: str, days: int, run_date: str) -> int:
 
 
 def next_send(run_date: str) -> str:
-    return ""
+    parts = run_date.split("-")
+    year = int(parts[0])
+    month = int(parts[1]) + 1
+    if month == 13:
+        month = 1
+        year += 1
+    month_text = str(month)
+    if month < 10:
+        month_text = "0" + month_text
+    day = date.fromisoformat(str(year) + "-" + month_text + "-01")
+    while day.weekday() != 0:
+        day = day + timedelta(days=1)
+    return str(day)
 
 
 if __name__ == "__main__":
+    run_date = str(date.today())
+    since_days = ""
+    previous = ""
+    for word in sys.argv:
+        if previous == "--run-date":
+            run_date = word
+        if previous == "--since-days":
+            since_days = word
+        previous = word
+
     if sys.argv[1] == "subscribers":
         path = "data/subscribers.csv"
         print("Total:", count_subscribers(path))
         for group in ["applicants", "current-students", "alumni"]:
             print(group + ":", count_group(path, group))
         print("Gave consent:", count_consent(path))
+        if since_days != "":
+            joined = count_joined_since(path, int(since_days), run_date)
+            print("Joined in the last", since_days, "days before", run_date + ":", joined)
+
+    if sys.argv[1] == "next-send":
+        print("Next send after", run_date + ":", next_send(run_date))
