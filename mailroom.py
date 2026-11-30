@@ -1,6 +1,35 @@
+import sys
+from pathlib import Path
+
+
+def read_lines(path: str) -> list[str]:
+    text = Path(path).read_text(encoding="utf-8")
+    return text.strip().split("\n")
+
+
 def count_subscribers(path: str) -> int:
-    return 0
+    lines = read_lines(path)
+    header = lines[0]
+    total = 0
+    for line in lines:
+        if line != header:
+            total += 1
+    return total
 
 
 def count_group(path: str, group: str) -> int:
-    return 0
+    lines = read_lines(path)
+    count = 0
+    for line in lines:
+        columns = line.split(",")
+        if columns[3] == group:
+            count += 1
+    return count
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "subscribers":
+        path = "data/subscribers.csv"
+        print("Total:", count_subscribers(path))
+        for group in ["applicants", "current-students", "alumni"]:
+            print(group + ":", count_group(path, group))
