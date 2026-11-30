@@ -8,3 +8,8 @@ Decision: Datacraft Bootcamp Weekly, for bootcamp students and applicants.
 ### Step 0 · Modify
 1. AGENTS.md and CLAUDE.md will change.
 2. Yes.
+
+## Step 1
+1. Total: 24
+2. applicants 8, current-students 8, alumni 8
+3. Python will see a row as a list.
