@@ -5,6 +5,7 @@ from mailroom import (
     joined_within,
     count_joined_since,
     next_send,
+    check_subject,
 )
 
 path = "data/subscribers.csv"
@@ -44,3 +45,33 @@ def test_next_send_after_2026_11_20_is_2026_12_07():
 
 def test_next_send_after_a_send_day_is_the_following_month():
     assert next_send("2026-12-07") == "2027-01-04", "next send after 2026-12-07 should be 2027-01-04"
+
+
+def test_subject_about_enrollment_has_no_problems():
+    issue_text = "Subject: Datacraft Bootcamp opens enrollment Monday\nPreview: Hello"
+    assert check_subject(issue_text) == [], "this subject should have no problems"
+
+
+def test_subject_of_50_characters_has_no_problems():
+    issue_text = "Subject: Your Datacraft Bootcamp class starts Monday at 9am\nPreview: Hello"
+    assert check_subject(issue_text) == [], "a 50-character subject should have no problems"
+
+
+def test_subject_of_51_characters_is_too_long():
+    issue_text = "Subject: Your Datacraft Bootcamp class starts Monday at 10am\nPreview: Hello"
+    assert check_subject(issue_text) == ["too long"], "a 51-character subject should be too long"
+
+
+def test_empty_subject_is_empty():
+    issue_text = "Subject: \nPreview: Hello"
+    assert check_subject(issue_text) == ["empty"], "an empty subject should be empty"
+
+
+def test_subject_of_only_spaces_is_empty():
+    issue_text = "Subject:      \nPreview: Hello"
+    assert check_subject(issue_text) == ["empty"], "a subject of only spaces should be empty"
+
+
+def test_no_subject_line_is_missing():
+    issue_text = "Preview: Hello\n\nHi {{first_name}},"
+    assert check_subject(issue_text) == ["missing"], "no Subject line should be missing"
