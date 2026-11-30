@@ -32,3 +32,7 @@ Step 2, prediction 2 (filled in before the code was written): Next send after 20
 1. 0
 2. 6
 3. 2026-12-01
+
+## Step 3
+1. Yes, it will crash. The last line will say ValueError or ValueNotFoundError.
+2. The error will name read_lines.
