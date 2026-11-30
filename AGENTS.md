@@ -18,3 +18,4 @@ Mailroom is a command-line tool for one newsletter: **Datacraft Bootcamp Monthly
 - When the code uses something new, show me that piece first and ask me to predict what it does. Stay quiet while I guess. Then run it, and explain a line only when I ask.
 - Keep `notes/predictions.md` in the repository.
 - Behaviors first. I give the expected answers, you write them as checks, show them failing, then write the code.
+- When something breaks, show me the full error before changing anything.
