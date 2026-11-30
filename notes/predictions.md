@@ -18,3 +18,7 @@ Decision: Datacraft Bootcamp Weekly, for bootcamp students and applicants.
 1. `sys.argv`: the content which is in sys.argv
 2. `if __name__ == "__main__":`: File directly run
    file import from mailroom and then run
+
+### Step 1 · Modify
+1. 1 consent
+2. Two files will change: mailroom.py and checks.py.
