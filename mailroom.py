@@ -74,7 +74,16 @@ def next_send(run_date: str) -> str:
 
 
 def check_subject(issue_text: str) -> list[str]:
-    return []
+    lines = issue_text.split("\n")
+    for line in lines:
+        if line.startswith("Subject:"):
+            subject = line[8:].strip()
+            if subject == "":
+                return ["empty"]
+            if len(subject) > 50:
+                return ["too long"]
+            return []
+    return ["missing"]
 
 
 if __name__ == "__main__":
