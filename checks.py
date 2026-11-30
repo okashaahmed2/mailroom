@@ -18,5 +18,6 @@ assert count_consent(path) == 24, "consent should be 24"
 assert joined_within("2026-10-21", 30, "2026-11-20") == True, "joined on 2026-10-21 should count"
 assert count_joined_since(path, 30, "2026-11-20") == 7, "7 should have joined in the last 30 days"
 assert next_send("2026-11-20") == "2026-12-07", "next send after 2026-11-20 should be 2026-12-07"
+assert next_send("2026-12-07") == "2026-12-21", "next send after 2026-12-07 should be 2026-12-21"
 
 print("All checks pass.")
