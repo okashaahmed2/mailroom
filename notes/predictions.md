@@ -65,3 +65,14 @@ My six case predictions, made before the real check_subject was written:
 3. no {{first_name}} in the body: one problem, missing first_name greeting
 4. two links, one of them starting http://: one problem, too many links
 5. no footer and no greeting: three problems: missing greeting, missing "You're getting this because" line, missing Unsubscribe line
+### Step 6 · New pieces
+1. `in` on strings
+   - `"{{first_name}}" in "Hi {{first_name}},"`: predicted True, got True
+   - `"{{first_name}}" in "Hi there,"`: predicted False, got False
+2. `split` on a longer piece of text
+   - `"[A](https://x) and [B](http://y)".split("](http")`: predicted ['[A', 's://x) and [B', '://y)'], got that
+   - `len(...)` of that: predicted 3, got 3
+3. `list.append`
+   - `problems.append("too many links")` on an empty list: predicted ['too many links'], got that
+4. `sys.exit`
+   - `print("before")`, `sys.exit(1)`, `print("after")`: predicted "before" printed, "after" not, exit code 1; got that
