@@ -13,3 +13,8 @@ Decision: Datacraft Bootcamp Weekly, for bootcamp students and applicants.
 1. Total: 24
 2. applicants 8, current-students 8, alumni 8
 3. Python will see a row as a list.
+
+### Step 1 · New pieces
+1. `sys.argv`: the content which is in sys.argv
+2. `if __name__ == "__main__":`: File directly run
+   file import from mailroom and then run
