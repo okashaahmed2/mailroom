@@ -86,6 +86,10 @@ def check_subject(issue_text: str) -> list[str]:
     return ["missing"]
 
 
+def check_issue(issue_text: str) -> list[str]:
+    return []
+
+
 if __name__ == "__main__":
     run_date = str(date.today())
     since_days = ""
