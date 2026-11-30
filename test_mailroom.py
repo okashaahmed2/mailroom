@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from mailroom import (
     count_subscribers,
     count_group,
@@ -6,6 +8,7 @@ from mailroom import (
     count_joined_since,
     next_send,
     check_subject,
+    check_issue,
 )
 
 path = "data/subscribers.csv"
@@ -75,3 +78,48 @@ def test_subject_of_only_spaces_is_empty():
 def test_no_subject_line_is_missing():
     issue_text = "Preview: Hello\n\nHi {{first_name}},"
     assert check_subject(issue_text) == ["missing"], "no Subject line should be missing"
+
+
+top = "Subject: Datacraft Bootcamp opens enrollment Monday\nPreview: Your monthly data science guide.\n\n"
+greeting = "Hi {{first_name}},\n\n"
+body = "On Monday, Datacraft Bootcamp opens enrollment for the next cohort.\n\n"
+link = "[Apply to Datacraft Bootcamp](https://datacraft.example/apply)\n\n"
+sign_off = "Keep learning,\nThe Datacraft Bootcamp team\n\n"
+footer = "You're getting this because you joined the Datacraft Bootcamp mailing list.\nDatacraft Bootcamp, {{company_address}} · Unsubscribe: {{unsubscribe_url}}\n"
+
+
+def test_issue_01_has_no_problems():
+    issue_text = Path("issues/issue-01.md").read_text(encoding="utf-8")
+    assert check_issue(issue_text) == [], "issue-01.md should have no problems"
+
+
+def test_preview_of_91_characters_is_too_long():
+    long_top = "Subject: Datacraft Bootcamp opens enrollment Monday\nPreview: Your monthly data science guide. Early applicants get the first week free, so apply soon!!!\n\n"
+    issue_text = long_top + greeting + body + link + sign_off + footer
+    assert check_issue(issue_text) == ["preview too long"], "a 91-character preview should be too long"
+
+
+def test_body_without_first_name_is_missing_first_name_greeting():
+    issue_text = top + "Hi there,\n\n" + body + link + sign_off + footer
+    assert check_issue(issue_text) == ["missing first_name greeting"], "no {{first_name}} should be missing first_name greeting"
+
+
+def test_two_links_one_starting_http_is_too_many_links():
+    second_link = "[Read our blog](http://datacraft.example/blog)\n\n"
+    issue_text = top + greeting + body + link + second_link + sign_off + footer
+    assert check_issue(issue_text) == ["too many links"], "two links should be too many links"
+
+
+def test_no_link_is_missing_link():
+    issue_text = top + greeting + body + sign_off + footer
+    assert check_issue(issue_text) == ["missing link"], "no link should be missing link"
+
+
+def test_no_greeting_and_no_footer_has_three_problems():
+    issue_text = top + body + link + sign_off
+    expected = [
+        "missing first_name greeting",
+        "missing \"You're getting this because\" line",
+        "missing Unsubscribe line",
+    ]
+    assert check_issue(issue_text) == expected, "no greeting and no footer should have three problems"
