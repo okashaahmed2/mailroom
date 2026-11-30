@@ -26,3 +26,4 @@ Decision: Datacraft Bootcamp Weekly, for bootcamp students and applicants.
 ## Step 2
 1. Someone who joined on 2026-10-21 counts. 7 subscribers joined in the last 30 days before 2026-11-20: Amara, Noah, Zainab, Mateo, Elif, Yusuf, Kwame.
 2. First Monday of December 2026: 2026-12-07, because that date is a Monday. Next send after 2026-12-07: ____
+Step 2, prediction 2 (filled in before the code was written): Next send after 2026-12-07: ____
