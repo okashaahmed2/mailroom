@@ -22,3 +22,7 @@ Decision: Datacraft Bootcamp Weekly, for bootcamp students and applicants.
 ### Step 1 · Modify
 1. 1 consent
 2. Two files will change: mailroom.py and checks.py.
+
+## Step 2
+1. Someone who joined on 2026-10-21 counts. 7 subscribers joined in the last 30 days before 2026-11-20: Amara, Noah, Zainab, Mateo, Elif, Yusuf, Kwame.
+2. First Monday of December 2026: 2026-12-07, because that date is a Monday. Next send after 2026-12-07: ____
