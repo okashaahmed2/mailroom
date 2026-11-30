@@ -36,3 +36,7 @@ Step 2, prediction 2 (filled in before the code was written): Next send after 20
 ## Step 3
 1. Yes, it will crash. The last line will say ValueError or ValueNotFoundError.
 2. The error will name read_lines.
+
+## Step 4
+1. checks.py has 9 asserts.
+2. If one test fails, pytest will still run the other tests.
